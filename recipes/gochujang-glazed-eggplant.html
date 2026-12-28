@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gochujang-Glazed Eggplant — Recipe Book</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("recipe-book-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --surface: #eef1f5;
+      --text: #181c22;
+      --muted: #586272;
+      --border: #cfd6e0;
+      --border-soft: #e3e8ef;
+      --primary: #c2410c;
+      --primary-fg: #ffffff;
+      --link: #b43c0b;
+      --success: #15803d;
+      --success-fg: #ffffff;
+      --warning: #b45309;
+      --track-eggplant: #f4f1fb;
+      --track-fry: #fef6e7;
+      --track-aromatics: #eef8f2;
+      --track-glaze: #fdf0ee;
+      --track-slurry: #eef4fc;
+      --track-finish: #f4f5f7;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111318;
+        --card: #181c23;
+        --surface: #222732;
+        --text: #edf1f7;
+        --muted: #9aa5b5;
+        --border: #384152;
+        --border-soft: #262c38;
+        --primary: #f97316;
+        --primary-fg: #140b05;
+        --link: #fb923c;
+        --success: #22c55e;
+        --success-fg: #06210f;
+        --warning: #fbbf24;
+        --track-eggplant: #211d2e;
+        --track-fry: #292317;
+        --track-aromatics: #182620;
+        --track-glaze: #2b1d1c;
+        --track-slurry: #192230;
+        --track-finish: #20242d;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    [data-theme="dark"] {
+      --bg: #111318;
+      --card: #181c23;
+      --surface: #222732;
+      --text: #edf1f7;
+      --muted: #9aa5b5;
+      --border: #384152;
+      --border-soft: #262c38;
+      --primary: #f97316;
+      --primary-fg: #140b05;
+      --link: #fb923c;
+      --success: #22c55e;
+      --success-fg: #06210f;
+      --warning: #fbbf24;
+      --track-eggplant: #211d2e;
+      --track-fry: #292317;
+      --track-aromatics: #182620;
+      --track-glaze: #2b1d1c;
+      --track-slurry: #192230;
+      --track-finish: #20242d;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 16px 36px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow-strong {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 4px 0 4px;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .subtitle a {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+
+    .meta-pill span {
+      color: var(--muted);
+    }
+
+    .meta-pill strong {
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .seg-btn {
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-readout {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-right: 2px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .recipe-table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 920px;
+      table-layout: fixed;
+    }
+
+    .recipe-table th,
+    .recipe-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      vertical-align: middle;
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--text);
+    }
+
+    .recipe-table p {
+      margin: 0;
+    }
+
+    .recipe-table p + p {
+      margin-top: 6px;
+    }
+
+    .recipe-table thead th {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      letter-spacing: 0.02em;
+      font-size: 12px;
+    }
+
+    .cell-qty {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .cell-ing,
+    .cell-step {
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .track-eggplant { background: var(--track-eggplant); }
+    .track-fry { background: var(--track-fry); }
+    .track-aromatics { background: var(--track-aromatics); }
+    .track-glaze { background: var(--track-glaze); }
+    .track-slurry { background: var(--track-slurry); }
+    .track-finish { background: var(--track-finish); }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .warn {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    .checkable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkable:hover {
+      filter: brightness(0.96);
+    }
+
+    .checkable:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .checked-cell {
+      opacity: 0.44;
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+    }
+
+    .check-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: var(--success);
+      color: var(--success-fg);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      margin-right: 4px;
+      vertical-align: middle;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .checked-cell .check-badge {
+      display: inline-flex;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .note-card {
+      padding: 14px 16px;
+    }
+
+    .note-card h2 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .note-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .card,
+      .header-card,
+      .table-card,
+      .note-card {
+        border: none !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .header-card {
+        margin-bottom: 8px !important;
+      }
+
+      .table-scroll {
+        overflow: visible !important;
+      }
+
+      .recipe-table {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+
+      .recipe-table th,
+      .recipe-table td {
+        border: 1px solid #222222 !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 5px 6px !important;
+        font-size: 11px !important;
+      }
+
+      .recipe-table thead th {
+        background: #efefef !important;
+      }
+
+      .step-num {
+        border: 1px solid #444444 !important;
+        background: #f5f5f5 !important;
+        color: #111111 !important;
+      }
+
+      .checked-cell {
+        opacity: 1 !important;
+        text-decoration: none !important;
+      }
+
+      .check-badge {
+        display: none !important;
+      }
+
+      .meta-pill {
+        border: 1px solid #999999 !important;
+        background: #f7f7f7 !important;
+        color: #111111 !important;
+      }
+
+      .meta-pill span,
+      .muted,
+      .subtitle {
+        color: #444444 !important;
+      }
+
+      .notes-grid {
+        margin-top: 8px !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+
+      .note-card {
+        border: 1px solid #999999 !important;
+        padding: 6px 8px !important;
+      }
+
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav no-print" aria-label="Recipe Book navigation">
+      <a href="../index.html" class="back-link">← All Recipes</a>
+      <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </nav>
+
+    <!-- Header Card -->
+    <header class="card header-card">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-strong">Tabular Recipe Card</span>
+            <span aria-hidden="true">·</span>
+            <span>Cooking for Engineers style</span>
+          </div>
+          <h1>Gochujang-Glazed Eggplant</h1>
+          <p class="subtitle">
+            Adapted from
+            <a
+              href="https://www.seriouseats.com/gochujang-glazed-eggplant-recipe-12203653"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Serious Eats — Qi Ai</a>
+            <span aria-hidden="true">·</span>
+            Click any ingredient or step cell to check it off while cooking.
+          </p>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-pill"><span>Servings</span><strong id="meta-servings">2–3</strong></div>
+          <div class="meta-pill"><span>Prep</span><strong>15 min</strong></div>
+          <div class="meta-pill"><span>Resting</span><strong>30 min</strong></div>
+          <div class="meta-pill"><span>Cook</span><strong>15 min</strong></div>
+          <div class="meta-pill"><span>Total</span><strong>1 hr</strong></div>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="toolbar-group">
+          <div class="control-item">
+            <span class="control-label">Scale</span>
+            <div class="seg-group" role="group" aria-label="Recipe scale">
+              <button type="button" class="seg-btn" data-scale="0.5" aria-pressed="false">½×</button>
+              <button type="button" class="seg-btn" data-scale="1" aria-pressed="true">1×</button>
+              <button type="button" class="seg-btn" data-scale="2" aria-pressed="false">2×</button>
+            </div>
+          </div>
+
+          <div class="control-item">
+            <span class="control-label">Units</span>
+            <div class="seg-group" role="group" aria-label="Unit display">
+              <button type="button" class="seg-btn" data-unit="both" aria-pressed="true">Both</button>
+              <button type="button" class="seg-btn" data-unit="us" aria-pressed="false">US</button>
+              <button type="button" class="seg-btn" data-unit="metric" aria-pressed="false">Metric</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <span id="progress-readout" class="progress-readout">0 checked</span>
+          <button type="button" id="btn-reset" class="btn">Reset checks</button>
+          <button type="button" id="btn-print" class="btn btn-primary">Print</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 18x8 Cooking-for-Engineers Table -->
+    <main class="card table-card">
+      <div class="table-scroll">
+        <table class="recipe-table" aria-label="Gochujang-Glazed Eggplant tabular recipe">
+          <colgroup>
+            <col style="width: 11.5%;" />
+            <col style="width: 14.5%;" />
+            <col style="width: 12.5%;" />
+            <col style="width: 13%;" />
+            <col style="width: 12.5%;" />
+            <col style="width: 13.5%;" />
+            <col style="width: 11.5%;" />
+            <col style="width: 11%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Qty</th>
+              <th>Ingredient</th>
+              <th>Prep / Stage 1</th>
+              <th>Stage 2</th>
+              <th>Stage 3</th>
+              <th>Stage 4</th>
+              <th>Glaze</th>
+              <th>Finish</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr data-row="1">
+              <td class="cell-qty cell-ing track-eggplant checkable" data-ing-row="1" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="eggplant">1 lb (454 g)</span>
+              </td>
+              <td class="cell-ing track-eggplant checkable" data-ing-row="1" tabindex="0" role="button" aria-pressed="false">
+                <strong>Japanese or Chinese eggplants</strong>
+              </td>
+              <td class="cell-step track-eggplant checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">1a</span><strong>Roll-cut</strong></div>
+                <p>Trim ends. Cut at 45° angle (~1½ in. from end), roll ¼ turn toward you, repeat into irregular ~1½-in. chunks.</p>
+              </td>
+              <td rowspan="2" class="cell-step track-eggplant checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">1b</span><strong>Salt &amp; dry</strong></div>
+                <p>Transfer to colander over bowl, toss gently; rest <strong>30 min</strong> at room temp. Rinse under cold water; pat thoroughly dry on paper towel–lined baking sheet.</p>
+              </td>
+              <td colspan="2" rowspan="3" class="cell-step track-fry checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">2</span><strong>Deep-fry (<span data-batch>3 batches</span>)</strong></div>
+                <p>Carefully add eggplant; fry <strong>3–4 min/batch</strong>, stirring occasionally, until golden brown &amp; tender but holding shape. Drain on paper towels via slotted spoon; return oil to <strong>375°F (190°C)</strong> between batches.</p>
+                <p class="muted italic">Drain oil; eggplant continues →</p>
+              </td>
+              <td rowspan="15" class="cell-step track-glaze checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">6</span><strong>Glaze</strong></div>
+                <p>Add fried eggplant to thickened sauce. Stir gently <strong>~30 sec</strong> until evenly coated. Transfer to a wide serving bowl.</p>
+              </td>
+              <td rowspan="18" class="cell-step track-finish checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">7</span><strong>Garnish &amp; serve</strong></div>
+                <p>Top with scallion greens &amp; crushed peanuts. Serve immediately with cooked white rice.</p>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr data-row="2">
+              <td class="cell-qty cell-ing track-eggplant checkable" data-ing-row="2" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="salt">1 tsp</span>
+              </td>
+              <td colspan="2" class="cell-ing track-eggplant checkable" data-ing-row="2" tabindex="0" role="button" aria-pressed="false">
+                <strong>Diamond Crystal kosher salt</strong>
+                <span class="muted"> (half volume for table salt)</span>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr data-row="3">
+              <td class="cell-qty cell-ing track-fry checkable" data-ing-row="3" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="oil_fry">2 in. deep</span>
+              </td>
+              <td class="cell-ing track-fry checkable" data-ing-row="3" tabindex="0" role="button" aria-pressed="false">
+                <strong>Neutral oil</strong> (vegetable, canola, or peanut)
+                <span class="muted"> — for frying</span>
+              </td>
+              <td colspan="2" class="cell-step track-fry checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">1c</span><strong>Heat oil</strong></div>
+                <p>Heat 2 in. oil in Dutch oven or medium saucepan over medium-high heat to <strong>375°F (190°C)</strong>.</p>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr data-row="4">
+              <td class="cell-qty cell-ing track-aromatics checkable" data-ing-row="4" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="oil_wok">2 tbsp (30 ml)</span>
+              </td>
+              <td class="cell-ing track-aromatics checkable" data-ing-row="4" tabindex="0" role="button" aria-pressed="false">
+                <strong>Neutral oil</strong>
+                <span class="muted"> — for wok/skillet</span>
+              </td>
+              <td rowspan="2" class="cell-step track-aromatics checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">3a</span><strong>Bloom ginger</strong></div>
+                <p>Heat oil in wok, 3-qt saucepan, or 12-in. skillet over medium heat until shimmering. Add ginger; stir constantly <strong>~20 sec</strong> until fragrant.</p>
+              </td>
+              <td rowspan="4" class="cell-step track-aromatics checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">3b</span><strong>Sauté aromatics</strong></div>
+                <p>Add garlic &amp; scallion whites/pale greens; stir constantly <strong>~30 sec</strong> until fragrant (do not brown).</p>
+              </td>
+              <td rowspan="10" class="cell-step track-glaze checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">4</span><strong>Simmer glaze</strong></div>
+                <p>Re-whisk glaze base &amp; add to pan. Bring to a simmer over medium heat, stirring occasionally.</p>
+              </td>
+              <td rowspan="12" class="cell-step track-glaze checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">5</span><strong>Thicken</strong></div>
+                <p>Re-stir cornstarch slurry &amp; pour into simmering sauce in a steady stream, stirring constantly. Simmer <strong>~30 sec</strong> until it lightly coats the back of a spoon.</p>
+                <p class="muted italic">If too thick, stir in extra stock, 1 tbsp (15 ml) at a time.</p>
+              </td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr data-row="5">
+              <td class="cell-qty cell-ing track-aromatics checkable" data-ing-row="5" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="ginger">1 tsp</span>
+              </td>
+              <td class="cell-ing track-aromatics checkable" data-ing-row="5" tabindex="0" role="button" aria-pressed="false">
+                <strong>Fresh ginger, minced</strong>
+                <span class="muted" id="ginger-note"> (from ½-in. peeled knob)</span>
+              </td>
+            </tr>
+
+            <!-- Row 6 -->
+            <tr data-row="6">
+              <td class="cell-qty cell-ing track-aromatics checkable" data-ing-row="6" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="garlic">4 cloves (20 g)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-aromatics checkable" data-ing-row="6" tabindex="0" role="button" aria-pressed="false">
+                <strong>Garlic, minced</strong>
+                <span class="muted"> (medium cloves)</span>
+              </td>
+            </tr>
+
+            <!-- Row 7 -->
+            <tr data-row="7">
+              <td class="cell-qty cell-ing track-aromatics checkable" data-ing-row="7" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="scallions">2 medium</span>
+              </td>
+              <td colspan="2" class="cell-ing track-aromatics checkable" data-ing-row="7" tabindex="0" role="button" aria-pressed="false">
+                <strong>Scallions</strong> — white &amp; pale green parts, cut into ½-in. pieces
+                <span class="muted"> (reserve greens below)</span>
+              </td>
+            </tr>
+
+            <!-- Row 8 -->
+            <tr data-row="8">
+              <td class="cell-qty cell-ing track-glaze checkable" data-ing-row="8" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="gochujang">¼ cup (80 g / 2¾ oz)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-glaze checkable" data-ing-row="8" tabindex="0" role="button" aria-pressed="false">
+                <strong>Gochujang</strong>
+              </td>
+              <td rowspan="6" class="cell-step track-glaze checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">3c</span><strong>Whisk glaze base</strong></div>
+                <p>Whisk all 6 ingredients together in a medium bowl until smooth.</p>
+              </td>
+            </tr>
+
+            <!-- Row 9 -->
+            <tr data-row="9">
+              <td class="cell-qty cell-ing track-glaze checkable" data-ing-row="9" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="stock">¾ cup (180 ml)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-glaze checkable" data-ing-row="9" tabindex="0" role="button" aria-pressed="false">
+                <strong>Vegetable stock</strong>
+                <span class="muted"> (homemade or store-bought; plus extra as needed)</span>
+              </td>
+            </tr>
+
+            <!-- Row 10 -->
+            <tr data-row="10">
+              <td class="cell-qty cell-ing track-glaze checkable" data-ing-row="10" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="sugar">2 tbsp + 1 tsp (30 g / 1 oz)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-glaze checkable" data-ing-row="10" tabindex="0" role="button" aria-pressed="false">
+                <strong>Granulated sugar</strong>
+              </td>
+            </tr>
+
+            <!-- Row 11 -->
+            <tr data-row="11">
+              <td class="cell-qty cell-ing track-glaze checkable" data-ing-row="11" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="vinegar">2 tbsp + 1 tsp (35 ml)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-glaze checkable" data-ing-row="11" tabindex="0" role="button" aria-pressed="false">
+                <strong>Apple cider vinegar</strong>
+              </td>
+            </tr>
+
+            <!-- Row 12 -->
+            <tr data-row="12">
+              <td class="cell-qty cell-ing track-glaze checkable" data-ing-row="12" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="soy">2 tsp (10 ml)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-glaze checkable" data-ing-row="12" tabindex="0" role="button" aria-pressed="false">
+                <strong>Soy sauce</strong>
+              </td>
+            </tr>
+
+            <!-- Row 13 -->
+            <tr data-row="13">
+              <td class="cell-qty cell-ing track-glaze checkable" data-ing-row="13" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="sesame">1 tsp (5 ml)</span>
+              </td>
+              <td colspan="2" class="cell-ing track-glaze checkable" data-ing-row="13" tabindex="0" role="button" aria-pressed="false">
+                <strong>Toasted sesame oil</strong>
+              </td>
+            </tr>
+
+            <!-- Row 14 -->
+            <tr data-row="14">
+              <td class="cell-qty cell-ing track-slurry checkable" data-ing-row="14" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="cornstarch">1 tsp</span>
+              </td>
+              <td colspan="3" class="cell-ing track-slurry checkable" data-ing-row="14" tabindex="0" role="button" aria-pressed="false">
+                <strong>Cornstarch</strong>
+              </td>
+              <td rowspan="2" class="cell-step track-slurry checkable" tabindex="0" role="button" aria-pressed="false">
+                <div class="step-header"><span class="check-badge" aria-hidden="true">✓</span><span class="step-num">3d</span><strong>Mix slurry</strong></div>
+                <p>Stir cornstarch &amp; water in a small bowl until smooth.</p>
+              </td>
+            </tr>
+
+            <!-- Row 15 -->
+            <tr data-row="15">
+              <td class="cell-qty cell-ing track-slurry checkable" data-ing-row="15" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="water">~1 tbsp* (~15 ml)</span>
+              </td>
+              <td colspan="3" class="cell-ing track-slurry checkable" data-ing-row="15" tabindex="0" role="button" aria-pressed="false">
+                <strong>Water (for slurry)</strong>
+                <span class="warn"> — exact amount omitted in source</span>
+              </td>
+            </tr>
+
+            <!-- Row 16 -->
+            <tr data-row="16">
+              <td class="cell-qty cell-ing track-finish checkable" data-ing-row="16" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="scallions_green">(from above)</span>
+              </td>
+              <td colspan="6" class="cell-ing track-finish checkable" data-ing-row="16" tabindex="0" role="button" aria-pressed="false">
+                <strong>Scallions</strong> — dark green parts, thinly sliced
+              </td>
+            </tr>
+
+            <!-- Row 17 -->
+            <tr data-row="17">
+              <td class="cell-qty cell-ing track-finish checkable" data-ing-row="17" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="peanuts">1 tbsp (9 g / ⅓ oz)</span>
+              </td>
+              <td colspan="6" class="cell-ing track-finish checkable" data-ing-row="17" tabindex="0" role="button" aria-pressed="false">
+                <strong>Roasted peanuts, roughly crushed</strong>
+              </td>
+            </tr>
+
+            <!-- Row 18 -->
+            <tr data-row="18">
+              <td class="cell-qty cell-ing track-finish checkable" data-ing-row="18" tabindex="0" role="button" aria-pressed="false">
+                <span class="check-badge" aria-hidden="true">✓</span><span data-qty="rice">To serve</span>
+              </td>
+              <td colspan="6" class="cell-ing track-finish checkable" data-ing-row="18" tabindex="0" role="button" aria-pressed="false">
+                <strong>Cooked white rice</strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Footer Notes -->
+    <section class="notes-grid">
+      <div class="card note-card">
+        <h2>*Slurry Water Note</h2>
+        <p>
+          The original Serious Eats recipe calls for stirring cornstarch and water together in Step 5 without specifying a water quantity. About <strong>1 tbsp (15 ml) cold water per 1 tsp cornstarch</strong> works cleanly (or equal parts, 1–2 tsp).
+        </p>
+      </div>
+      <div class="card note-card">
+        <h2>Special Equipment</h2>
+        <p>
+          Colander, 2 rimmed baking sheets (or 1 baking sheet + large plate), paper towels, Dutch oven or medium saucepan, slotted spoon, and wok (or 3-quart saucepan / 12-inch skillet).
+        </p>
+      </div>
+      <div class="card note-card">
+        <h2>Make-Ahead &amp; Storage</h2>
+        <p>
+          Best served immediately after glazing. Leftovers can be refrigerated in an airtight container for up to <strong>2 days</strong>, though the eggplant will soften as it sits.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const QUANTITIES = {
+        eggplant: {
+          "0.5": { both: "½ lb (227 g)", us: "½ lb", metric: "227 g" },
+          "1":   { both: "1 lb (454 g)", us: "1 lb", metric: "454 g" },
+          "2":   { both: "2 lb (908 g)", us: "2 lb", metric: "908 g" }
+        },
+        salt: {
+          "0.5": { both: "½ tsp", us: "½ tsp", metric: "½ tsp" },
+          "1":   { both: "1 tsp", us: "1 tsp", metric: "1 tsp" },
+          "2":   { both: "2 tsp", us: "2 tsp", metric: "2 tsp" }
+        },
+        oil_fry: {
+          "0.5": { both: "2 in. deep", us: "2 in. deep", metric: "2 in. deep" },
+          "1":   { both: "2 in. deep", us: "2 in. deep", metric: "2 in. deep" },
+          "2":   { both: "2 in. deep", us: "2 in. deep", metric: "2 in. deep" }
+        },
+        oil_wok: {
+          "0.5": { both: "1 tbsp (15 ml)", us: "1 tbsp", metric: "15 ml" },
+          "1":   { both: "2 tbsp (30 ml)", us: "2 tbsp", metric: "30 ml" },
+          "2":   { both: "¼ cup (60 ml)", us: "¼ cup", metric: "60 ml" }
+        },
+        ginger: {
+          "0.5": { both: "½ tsp", us: "½ tsp", metric: "½ tsp" },
+          "1":   { both: "1 tsp", us: "1 tsp", metric: "1 tsp" },
+          "2":   { both: "2 tsp", us: "2 tsp", metric: "2 tsp" }
+        },
+        garlic: {
+          "0.5": { both: "2 cloves (10 g)", us: "2 cloves", metric: "10 g" },
+          "1":   { both: "4 cloves (20 g)", us: "4 cloves", metric: "20 g" },
+          "2":   { both: "8 cloves (40 g)", us: "8 cloves", metric: "40 g" }
+        },
+        scallions: {
+          "0.5": { both: "1 medium", us: "1 medium", metric: "1 medium" },
+          "1":   { both: "2 medium", us: "2 medium", metric: "2 medium" },
+          "2":   { both: "4 medium", us: "4 medium", metric: "4 medium" }
+        },
+        gochujang: {
+          "0.5": { both: "2 tbsp (40 g / 1⅜ oz)", us: "2 tbsp (1⅜ oz)", metric: "40 g" },
+          "1":   { both: "¼ cup (80 g / 2¾ oz)", us: "¼ cup (2¾ oz)", metric: "80 g" },
+          "2":   { both: "½ cup (160 g / 5½ oz)", us: "½ cup (5½ oz)", metric: "160 g" }
+        },
+        stock: {
+          "0.5": { both: "⅜ cup (90 ml)", us: "⅜ cup (6 tbsp)", metric: "90 ml" },
+          "1":   { both: "¾ cup (180 ml)", us: "¾ cup", metric: "180 ml" },
+          "2":   { both: "1½ cups (360 ml)", us: "1½ cups", metric: "360 ml" }
+        },
+        sugar: {
+          "0.5": { both: "1 tbsp + ½ tsp (15 g / ½ oz)", us: "1 tbsp + ½ tsp (½ oz)", metric: "15 g" },
+          "1":   { both: "2 tbsp + 1 tsp (30 g / 1 oz)", us: "2 tbsp + 1 tsp (1 oz)", metric: "30 g" },
+          "2":   { both: "¼ cup + 2 tsp (60 g / 2 oz)", us: "¼ cup + 2 tsp (2 oz)", metric: "60 g" }
+        },
+        vinegar: {
+          "0.5": { both: "1 tbsp + ½ tsp (17.5 ml)", us: "1 tbsp + ½ tsp", metric: "17.5 ml" },
+          "1":   { both: "2 tbsp + 1 tsp (35 ml)", us: "2 tbsp + 1 tsp", metric: "35 ml" },
+          "2":   { both: "¼ cup + 2 tsp (70 ml)", us: "¼ cup + 2 tsp", metric: "70 ml" }
+        },
+        soy: {
+          "0.5": { both: "1 tsp (5 ml)", us: "1 tsp", metric: "5 ml" },
+          "1":   { both: "2 tsp (10 ml)", us: "2 tsp", metric: "10 ml" },
+          "2":   { both: "1 tbsp + 1 tsp (20 ml)", us: "1 tbsp + 1 tsp", metric: "20 ml" }
+        },
+        sesame: {
+          "0.5": { both: "½ tsp (2.5 ml)", us: "½ tsp", metric: "2.5 ml" },
+          "1":   { both: "1 tsp (5 ml)", us: "1 tsp", metric: "5 ml" },
+          "2":   { both: "2 tsp (10 ml)", us: "2 tsp", metric: "10 ml" }
+        },
+        cornstarch: {
+          "0.5": { both: "½ tsp", us: "½ tsp", metric: "½ tsp" },
+          "1":   { both: "1 tsp", us: "1 tsp", metric: "1 tsp" },
+          "2":   { both: "2 tsp", us: "2 tsp", metric: "2 tsp" }
+        },
+        water: {
+          "0.5": { both: "~1½ tsp* (~7.5 ml)", us: "~1½ tsp*", metric: "~7.5 ml*" },
+          "1":   { both: "~1 tbsp* (~15 ml)", us: "~1 tbsp*", metric: "~15 ml*" },
+          "2":   { both: "~2 tbsp* (~30 ml)", us: "~2 tbsp*", metric: "~30 ml*" }
+        },
+        scallions_green: {
+          "0.5": { both: "(from above)", us: "(from above)", metric: "(from above)" },
+          "1":   { both: "(from above)", us: "(from above)", metric: "(from above)" },
+          "2":   { both: "(from above)", us: "(from above)", metric: "(from above)" }
+        },
+        peanuts: {
+          "0.5": { both: "1½ tsp (4.5 g / ⅙ oz)", us: "1½ tsp (⅙ oz)", metric: "4.5 g" },
+          "1":   { both: "1 tbsp (9 g / ⅓ oz)", us: "1 tbsp (⅓ oz)", metric: "9 g" },
+          "2":   { both: "2 tbsp (18 g / ⅔ oz)", us: "2 tbsp (⅔ oz)", metric: "18 g" }
+        },
+        rice: {
+          "0.5": { both: "To serve", us: "To serve", metric: "To serve" },
+          "1":   { both: "To serve", us: "To serve", metric: "To serve" },
+          "2":   { both: "To serve", us: "To serve", metric: "To serve" }
+        }
+      };
+
+      const SERVINGS = { "0.5": "1–2", "1": "2–3", "2": "4–6" };
+      const BATCHES = { "0.5": "1–2 batches", "1": "3 batches", "2": "6 batches" };
+      const GINGER_NOTES = {
+        "0.5": " (from ¼-in. peeled knob)",
+        "1": " (from ½-in. peeled knob)",
+        "2": " (from 1-in. peeled knob)"
+      };
+
+      let currentScale = "1";
+      let currentUnit = "both";
+
+      function renderQuantities() {
+        document.querySelectorAll("[data-qty]").forEach((el) => {
+          const key = el.getAttribute("data-qty");
+          const entry = QUANTITIES[key];
+          if (entry && entry[currentScale]) {
+            el.textContent = entry[currentScale][currentUnit];
+          }
+        });
+        document.getElementById("meta-servings").textContent = SERVINGS[currentScale];
+        document.querySelectorAll("[data-batch]").forEach((el) => {
+          el.textContent = BATCHES[currentScale];
+        });
+        const gingerNote = document.getElementById("ginger-note");
+        if (gingerNote) {
+          gingerNote.textContent = GINGER_NOTES[currentScale];
+        }
+      }
+
+      function updateProgress() {
+        const checkedIngredients = new Set();
+        document.querySelectorAll(".cell-ing.checked-cell[data-ing-row]").forEach((el) => {
+          checkedIngredients.add(el.getAttribute("data-ing-row"));
+        });
+        const checkedSteps = document.querySelectorAll(".cell-step.checked-cell").length;
+        const total = checkedIngredients.size + checkedSteps;
+        document.getElementById("progress-readout").textContent =
+          total === 0 ? "0 checked" : `${checkedIngredients.size} ing · ${checkedSteps} step${checkedSteps === 1 ? "" : "s"}`;
+      }
+
+      function toggleCell(cell) {
+        const ingRow = cell.getAttribute("data-ing-row");
+        if (ingRow) {
+          const group = document.querySelectorAll(`.cell-ing[data-ing-row="${ingRow}"]`);
+          const nextState = !cell.classList.contains("checked-cell");
+          group.forEach((el) => {
+            el.classList.toggle("checked-cell", nextState);
+            el.setAttribute("aria-pressed", String(nextState));
+          });
+        } else {
+          const nextState = !cell.classList.contains("checked-cell");
+          cell.classList.toggle("checked-cell", nextState);
+          cell.setAttribute("aria-pressed", String(nextState));
+        }
+        updateProgress();
+      }
+
+      document.querySelectorAll("[data-scale]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentScale = btn.getAttribute("data-scale");
+          document.querySelectorAll("[data-scale]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderQuantities();
+        });
+      });
+
+      document.querySelectorAll("[data-unit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentUnit = btn.getAttribute("data-unit");
+          document.querySelectorAll("[data-unit]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderQuantities();
+        });
+      });
+
+      document.querySelectorAll(".checkable").forEach((cell) => {
+        cell.addEventListener("click", () => toggleCell(cell));
+        cell.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCell(cell);
+          }
+        });
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        document.querySelectorAll(".checked-cell").forEach((el) => {
+          el.classList.remove("checked-cell");
+          el.setAttribute("aria-pressed", "false");
+        });
+        updateProgress();
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Theme toggle persisted in localStorage
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+
+      function syncThemeLabel() {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        themeLabel.textContent = current === "dark" ? "Light mode" : "Dark mode";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("recipe-book-theme", next);
+        } catch (e) {}
+        syncThemeLabel();
+      });
+
+      syncThemeLabel();
+      renderQuantities();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
